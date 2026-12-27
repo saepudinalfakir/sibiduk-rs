@@ -781,6 +781,64 @@
                     </div>
                 </section>
 
+                <!-- 8. IMPOR SISWA BARU (EXCEL) -->
+                <section id="view-impor-excel" class="view-section hidden space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-lg flex items-center gap-2">
+                                    <i class="fa-solid fa-file-excel text-emerald-600"></i> Impor Siswa Baru dari Excel
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-1">Unduh template Excel terlebih dahulu, isi data siswa, lalu unggah untuk diperiksa pratinjaunya sebelum disimpan ke Buku Induk.</p>
+                            </div>
+                            <button type="button" onclick="downloadExcelTemplate()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow transition-all shrink-0">
+                                <i class="fa-solid fa-download"></i> Unduh Template Excel
+                            </button>
+                        </div>
+
+                        <label class="flex flex-col items-center justify-center w-full h-44 border-2 border-dashed border-emerald-300 rounded-2xl cursor-pointer bg-emerald-50/40 hover:bg-emerald-50 transition-all text-center px-4">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-3">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <span class="text-sm font-bold text-slate-700">Klik untuk memilih file Excel (.xlsx / .xls)</span>
+                            <span class="text-xs text-slate-500 mt-1">Pastikan nama kolom sesuai template: <strong>NIS, NISN, Nama, JK, Rombel, AsalSekolah</strong></span>
+                            <input type="file" id="import-excel-input" accept=".xlsx,.xls,.csv" onchange="handleImportExcel(event)" class="hidden">
+                        </label>
+                    </div>
+
+                    <div id="import-preview-wrap" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                        <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">Pratinjau Data yang Akan Diimpor</h4>
+                                <p class="text-xs text-slate-500">Ditemukan <strong id="import-count" class="text-madrasah-700">0</strong> baris data siswa siap dimasukkan ke Buku Induk.</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="document.getElementById('import-preview-wrap').classList.add('hidden'); pendingImportRows = [];" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold">
+                                    Batal
+                                </button>
+                                <button type="button" onclick="confirmImportExcel()" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-madrasah-700 hover:bg-madrasah-800 text-white text-xs font-bold shadow transition-all">
+                                    <i class="fa-solid fa-check-double"></i> Konfirmasi & Simpan ke Buku Induk
+                                </button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto max-h-96 overflow-y-auto">
+                            <table class="w-full text-xs text-left">
+                                <thead class="bg-slate-900 text-white uppercase font-bold sticky top-0">
+                                    <tr>
+                                        <th class="px-3 py-2.5">NIS</th>
+                                        <th class="px-3 py-2.5">NISN</th>
+                                        <th class="px-3 py-2.5">Nama Lengkap</th>
+                                        <th class="px-3 py-2.5 text-center">L/P</th>
+                                        <th class="px-3 py-2.5 text-center">Rombel</th>
+                                        <th class="px-3 py-2.5">Asal Sekolah</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-import-preview" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
                 <!-- 9. PENGATURAN IDENTITAS MADRASAH & KEAMANAN -->
                 <section id="view-pengaturan" class="view-section hidden space-y-6">
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
